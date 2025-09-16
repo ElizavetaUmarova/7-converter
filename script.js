@@ -1,30 +1,34 @@
 
-function rateConverterUSD(exsumMoney) {
-  return exsumMoney * 0.01;
+function rateConverterFromRubInUsd(exsumMoney) {
+  return exsumMoney * 0.012038;
 }
 
-function rateConverterILS(exsumMoney) {
-  return exsumMoney * 0.04;
+function rateConverterFromRubInEuro(exsumMoney) {
+  return exsumMoney * 0.010262;
 }
 
-function rateConverterEuro(exsumMoney) {
-  return exsumMoney * 0.009;
+function rateConverterFromUsDInRub(exsumMoney) {
+  return exsumMoney * 83.07;
+}
+
+function rateConverterFromEuroInRub(exsumMoney) {
+  return exsumMoney * 97.45;
 }
 
 
-function converter(targetCurrency, currency = 'RUB', exsumMoney = 1000) {
+function converter(exsumMoney, currency, targetCurrency) {
   switch (true) {
-    case targetCurrency === 'USD':
-      return rateConverterUSD(exsumMoney);
+    case targetCurrency === 'USD' && currency === 'RUB':
+      return rateConverterFromRubInUsd(exsumMoney);
     case targetCurrency === 'EURO':
-      return rateConverterEuro(exsumMoney);
-    case targetCurrency === 'KZT':
-      return rateConverterILS(exsumMoney);
+      return rateConverterFromRubInEuro(exsumMoney) && currency === 'RUB';
+    case targetCurrency === 'RUB' && currency === 'USD':
+      return rateConverterFromUsDInRub(exsumMoney);
+    case targetCurrency === 'RUB' && currency === 'EURO':
+      return rateConverterFromEuroInRub(exsumMoney);
     default:
       return null;
   }
 }
 
-console.log(converter('KZT'));
-
-
+console.log(converter(1000, 'RUB', 'USD'));
