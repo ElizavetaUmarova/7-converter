@@ -20,8 +20,8 @@ function converter(exsumMoney, currency, targetCurrency) {
   switch (true) {
     case targetCurrency === 'USD' && currency === 'RUB':
       return rateConverterFromRubInUsd(exsumMoney);
-    case targetCurrency === 'EURO':
-      return rateConverterFromRubInEuro(exsumMoney) && currency === 'RUB';
+    case targetCurrency === 'EURO' && currency === 'RUB':
+      return rateConverterFromRubInEuro(exsumMoney);
     case targetCurrency === 'RUB' && currency === 'USD':
       return rateConverterFromUsDInRub(exsumMoney);
     case targetCurrency === 'RUB' && currency === 'EURO':
