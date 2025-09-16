@@ -11,6 +11,7 @@ function rateConverterEuro(exsumMoney) {
   return exsumMoney * 0.009;
 }
 
+
 function converter(targetCurrency, currency = 'RUB', exsumMoney = 1000) {
   switch (true) {
     case targetCurrency === 'USD':
@@ -23,6 +24,7 @@ function converter(targetCurrency, currency = 'RUB', exsumMoney = 1000) {
       return null;
   }
 }
+
 console.log(converter('KZT'));
 
 
